@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>📋 Appointments</h1>
+
+        <div id="appointmentsList"></div>
+
+        <button onclick="goBack()" class="back-btn">⬅ Back</button>
+    </div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script src="firebase.js"></script>
+
+<script>
+const list = document.getElementById("appointmentsList");
+
+database.ref("appointments").on("value", function(snapshot) {
+    list.innerHTML = "";
+
+    snapshot.forEach(function(childSnapshot) {
+        const data = childSnapshot.val();
+
+        list.innerHTML += `
+            <div class="appointment-card">
+                <p><b>Name:</b> ${data.name}</p>
+                <p><b>Phone:</b> ${data.phone}</p>
+                <p><b>Doctor:</b> ${data.doctor}</p>
+                <p><b>Date:</b> ${data.date}</p>
+            </div>
+        `;
+    });
+});
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
